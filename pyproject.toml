@@ -3,17 +3,26 @@ name = "qr-maker"
 version = "0.1.0"
 description = "A Python application that generates QR codes from serial numbers stored in a CSV file with text labels"
 authors = [{ name = "Grant Johnson", email = "grant.johnson@cloudresponse.co.uk" }]
-requires-python = ">=3.13,<4"
+requires-python = ">=3.12"
 readme = "README.md"
 dependencies = [
-    "pandas>=2.1.4,<3",
-    "qrcode[pil]>=7.4.2,<8",
-    "pillow>=10.1.0,<11",
+    "qrcode[pil]>=7.4.2",
+    "pillow>=10.1.0",
     "rich>=13.0.0",
 ]
 
 [dependency-groups]
 dev = [
+    "pytest>=8.0.0",
     "ruff>=0.14.9",
 ]
 
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
